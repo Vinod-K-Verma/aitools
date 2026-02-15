@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Tools Guide</title>
+<style>
+body{
+margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#fff;
+}
+header{padding:30px;text-align:center;font-size:32px;font-weight:bold;}
+section{padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{
+background:#ffffff10;border-radius:16px;padding:20px;transition:.3s;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+.card:hover{transform:translateY(-8px) scale(1.02);background:#ffffff25;}
+.card h3{margin-top:0;color:#00ffd5;}
+#chatbox{position:fixed;bottom:20px;right:20px;width:320px;background:#111;border-radius:15px;overflow:hidden;box-shadow:0 0 25px #000;}
+#chat-header{background:#00ffd5;color:#000;padding:10px;text-align:center;font-weight:bold;}
+#messages{height:260px;overflow-y:auto;padding:10px;font-size:14px;}
+.msg{margin:6px 0;}
+.user{color:#00ffd5;}
+.bot{color:#fff;}
+#input-area{display:flex;border-top:1px solid #333;}
+#input-area input{flex:1;padding:10px;border:none;outline:none;}
+#input-area button{background:#00ffd5;border:none;padding:10px 15px;cursor:pointer;font-weight:bold;}
+footer{text-align:center;padding:20px;font-size:13px;opacity:.8;}
+</style>
+</head>
+<body>
+<header>🚀 Learn How To Use AI Tools Effectively</header>
+
+<section>
+<div class="card"><h3>ChatGPT</h3><p>Use for writing, coding, teaching & brainstorming. Ask clear questions for best results.</p></div>
+<div class="card"><h3>Image AI</h3><p>Create logos, posters & thumbnails by giving detailed prompts.</p></div>
+<div class="card"><h3>Video AI</h3><p>Generate reels, explainers & Shorts using text-to-video tools.</p></div>
+<div class="card"><h3>Productivity AI</h3><p>Summarize PDFs, generate lesson plans, automate emails.</p></div>
+</section>
+
+<div id="chatbox">
+<div id="chat-header">AI Assistant</div>
+<div id="messages"></div>
+<div id="input-area">
+<input id="userInput" placeholder="Ask about AI tools..." />
+<button onclick="sendMsg()">Send</button>
+</div>
+</div>
+
+<footer>Simple AI Learning Website • Built with HTML + CSS + JS</footer>
+
+<script>
+const replies={
+"chatgpt":"ChatGPT helps with writing, coding, lesson planning, ideas and problem solving.",
+"image":"Use image AI for posters, thumbnails, ads and creative art.",
+"video":"Video AI can convert text into reels or explainers.",
+"prompt":"Good prompts are clear, detailed and goal‑oriented.",
+"default":"AI tools work best when you explain your task clearly and step by step."
+};
+
+function sendMsg(){
+const input=document.getElementById('userInput');
+if(!input.value)return;
+addMsg('You: '+input.value,'user');
+let q=input.value.toLowerCase();
+let ans=replies.default;
+for(let k in replies){if(q.includes(k)){ans=replies[k];}}
+setTimeout(()=>addMsg('Bot: '+ans,'bot'),400);
+input.value='';
+}
+
+function addMsg(text,cls){
+const div=document.createElement('div');
+div.className='msg '+cls;
+div.innerText=text;
+document.getElementById('messages').appendChild(div);
+document.getElementById('messages').scrollTop=9999;
+}
+</script>
+</body>
+</html>
